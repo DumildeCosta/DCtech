@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC Tech - Soluções Técnicas Inteligentes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue-400: #60A5FA;
+            --blue-500: #3B82F6;
+            --blue-600: #2563EB;
+            --purple-400: #C084FC;
+            --purple-500: #A855F7;
+            --purple-600: #9333EA;
+            --dark-bg: #0F172A;
+            --text-light: #E2E8F0;
+            --text-muted: #94A3B8;
+            --gradient-primary: linear-gradient(135deg, #2563EB, #9333EA);
+            --gradient-hover: linear-gradient(135deg, #1D4ED8, #7E22CE);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(37, 99, 235, 0.2);
+            --green-500: #22C55E;
+            --green-600: #16A34A;
+            --yellow-400: #FACC15;
+            --red-400: #F87171;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: 10px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0.8rem 0;
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(15, 23, 42, 0.98);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+            cursor: pointer;
+        }
+        .logo .dc {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .logo .tech {
+            color: white;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+        }
+        .btn-nav-call {
+            background: var(--green-500);
+            color: white !important;
+            padding: 0.6rem 1.2rem !important;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+        .btn-nav-call:hover {
+            background: var(--green-600);
+            transform: translateY(-2px);
+        }
+        .btn-nav-client {
+            background: var(--gradient-primary);
+            color: white !important;
+            padding: 0.6rem 1.2rem !important;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            transition: all 0.3s;
+        }
+        .btn-nav-client:hover {
+            background: var(--gradient-hover);
+            transform: translateY(-2px);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 50%, #0F172A 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.08), transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.2);
+            border: 1px solid rgba(37, 99, 235, 0.4);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--blue-400);
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.8s ease;
+        }
+        .hero-badge i {
+            margin-right: 0.5rem;
+        }
+        .hero h1 {
+            font-size: 5.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+            animation: fadeInUp 0.8s ease;
+        }
+        .hero h1 .dc {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero h1 .tech {
+            color: white;
+        }
+        .hero .slogan {
+            font-size: 1.6rem;
+            color: var(--blue-400);
+            margin-bottom: 1rem;
+            font-weight: 500;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        .hero .description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+        .btn-hero-primary {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+            cursor: pointer;
+            border: none;
+        }
+        .btn-hero-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(37, 99, 235, 0.4);
+        }
+        .btn-hero-call {
+            background: var(--green-500);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 20px rgba(34, 197, 94, 0.3);
+        }
+        .btn-hero-call:hover {
+            background: var(--green-600);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(34, 197, 94, 0.4);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            margin-top: 4rem;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+        .hero-stat {
+            text-align: center;
+        }
+        .hero-stat .number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-stat .label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 5rem 2rem;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-label {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.15);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--blue-400);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+        .section-title span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ===== SERVICES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+        .service-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(37, 99, 235, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        .service-card.featured {
+            border-color: rgba(250, 204, 21, 0.4);
+        }
+        .service-card.featured::before {
+            background: linear-gradient(135deg, #FACC15, #F97316);
+        }
+        .service-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(135deg, #FACC15, #F97316);
+            color: #000;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .service-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+        .service-card .desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            min-height: 45px;
+        }
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        .service-features li {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .service-features li i {
+            color: var(--green-500);
+            font-size: 0.7rem;
+        }
+        .service-features li i.fa-microphone {
+            color: var(--blue-400);
+        }
+        .service-features li i.fa-lock {
+            color: var(--red-400);
+        }
+        .service-features li i.fa-bell {
+            color: var(--yellow-400);
+        }
+        .service-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1rem;
+        }
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .btn-service {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-service:hover {
+            transform: scale(1.05);
+        }
+        .btn-service.gold {
+            background: linear-gradient(135deg, #FACC15, #F97316);
+            color: #000;
+        }
+
+        /* ===== GPS COMPARISON TABLE ===== */
+        .gps-comparison {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            overflow-x: auto;
+        }
+        .gps-comparison h3 {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .gps-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+        .gps-table th {
+            background: rgba(37, 99, 235, 0.2);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            color: white;
+            font-size: 0.9rem;
+        }
+        .gps-table th:first-child {
+            text-align: left;
+            border-radius: 10px 0 0 0;
+        }
+        .gps-table th:last-child {
+            border-radius: 0 10px 0 0;
+        }
+        .gps-table td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .gps-table td:first-child {
+            text-align: left;
+            font-weight: 500;
+            color: white;
+        }
+        .gps-table .check {
+            color: var(--green-500);
+            font-size: 1.2rem;
+        }
+        .gps-table .cross {
+            color: var(--red-400);
+            font-size: 1.2rem;
+        }
+        .gps-table .highlight-col {
+            background: rgba(250, 204, 21, 0.08);
+        }
+        .gps-table .price-cell {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gps-table .price-cell.premium {
+            background: linear-gradient(135deg, #FACC15, #F97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== CALCULATOR ===== */
+        #calculator {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        .calc-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        .calc-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+        }
+        .calc-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--blue-500);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .form-group select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2em;
+            cursor: pointer;
+        }
+        .form-group select option {
+            background: #1E1B4B;
+            color: white;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .btn-calc {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+        .btn-calc:hover {
+            background: var(--gradient-hover);
+            transform: translateY(-2px);
+        }
+        .calc-result {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            display: none;
+        }
+        .calc-result.show {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+        .calc-result h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .result-row .label {
+            color: var(--text-muted);
+        }
+        .result-row .value {
+            color: white;
+            font-weight: 600;
+        }
+        .result-total {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(37, 99, 235, 0.15);
+            border-radius: 15px;
+            text-align: center;
+        }
+        .result-total .total-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .result-total .total-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal {
+            background: #1E1B4B;
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 550px;
+            width: 100%;
+            animation: fadeInUp 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .modal h3 {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        .modal .subtitle {
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .modal .btn-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .form-error {
+            color: #EF4444;
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+            display: none;
+        }
+        .form-error.show {
+            display: block;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+        .btn-submit:hover {
+            background: var(--gradient-hover);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        .contact-info-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+        .contact-info-card:hover {
+            border-color: rgba(37, 99, 235, 0.5);
+        }
+        .contact-icon-circle {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+        }
+        .contact-icon-circle.green {
+            background: var(--green-500);
+        }
+        .contact-info-text h4 {
+            color: white;
+            margin-bottom: 0.2rem;
+        }
+        .contact-info-text p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .contact-form-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+        }
+        .contact-form-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .about-image-placeholder {
+            width: 100%;
+            aspect-ratio: 1;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: white;
+        }
+        .about-text h3 {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* ===== NOTIFICATION ===== */
+        .notification {
+            position: fixed;
+            top: 6rem;
+            right: 2rem;
+            background: var(--green-500);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            z-index: 3000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform: translateX(120%);
+            transition: transform 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            max-width: 450px;
+        }
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* ===== WHATSAPP FLOAT ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+            transition: all 0.3s;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5);
+        }
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+            }
+            70% {
+                box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: rgba(0, 0, 0, 0.6);
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 2rem 1rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li {
+            margin-bottom: 0.6rem;
+        }
+        .footer-col ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        .footer-col ul li a:hover {
+            color: var(--blue-400);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            .hero .slogan {
+                font-size: 1.2rem;
+            }
+            .hero-stats {
+                gap: 1.5rem;
+            }
+            .hero-stat .number {
+                font-size: 1.8rem;
+            }
+            .contact-grid,
+            .about-content,
+            .calc-container {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: rgba(15, 23, 42, 0.98);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                transform: translateY(-150%);
+                transition: transform 0.4s ease;
+                border-bottom: 1px solid var(--glass-border);
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+            .nav-links.active {
+                transform: translateY(0);
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            section {
+                padding: 3rem 1rem;
+            }
+            .calc-box,
+            .calc-result,
+            .contact-form-card,
+            .modal {
+                padding: 1.5rem;
+            }
+            .notification {
+                top: 5rem;
+                right: 1rem;
+                left: 1rem;
+                text-align: center;
+                justify-content: center;
+                max-width: none;
+            }
+            .gps-table {
+                font-size: 0.75rem;
+            }
+            .gps-table th,
+            .gps-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="scrollToSection('hero')">
+                <span class="dc">DC</span><span class="tech">Tech</span>
+            </div>
+            <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a onclick="scrollToSection('services')">Serviços</a></li>
+                <li><a onclick="scrollToSection('calculator')">Calculadora</a></li>
+                <li><a onclick="scrollToSection('contact')">Contato</a></li>
+                <li><a onclick="scrollToSection('about')">Sobre</a></li>
+                <li><a href="tel:+244947092305" class="btn-nav-call"><i class="fas fa-phone"></i> Ligue já</a></li>
+                <li><a class="btn-nav-client" onclick="openModal('loginModal')"><i class="fas fa-user"></i> Área Cliente</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== NOTIFICATION ===== -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i> <span id="notificationMsg"></span>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-shield-alt"></i> Tecnologia de Confiança</div>
+            <h1><span class="dc">DC</span><span class="tech"> Tech</span></h1>
+            <p class="slogan">Soluções Técnicas Inteligentes</p>
+            <p class="description">Especialistas em suporte técnico, instalação de sistemas operativos, softwares e GPS automotivo em Angola</p>
+            <div class="hero-buttons">
+                <button class="btn-hero-primary" onclick="openServiceRequestModal()"><i class="fas fa-tools"></i> Solicitar Serviço</button>
+                <a href="tel:+244947092305" class="btn-hero-call"><i class="fas fa-phone"></i> +244 947 092 305</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="number">500+</div><div class="label">Clientes Atendidos</div></div>
+                <div class="hero-stat"><div class="number">5+</div><div class="label">Anos de Experiência</div></div>
+                <div class="hero-stat"><div class="number">100%</div><div class="label">Satisfação</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">O que fazemos</div>
+                <h2 class="section-title">Nossos <span>Serviços</span></h2>
+                <p class="section-subtitle">Soluções técnicas profissionais para pessoas e empresas</p>
+            </div>
+            <div class="services-grid" id="servicesGrid"></div>
+
+            <!-- GPS Comparison Table -->
+            <div class="gps-comparison" id="gpsPlans">
+                <h3><i class="fas fa-satellite-dish" style="color: var(--blue-400); margin-right: 0.5rem;"></i> Planos de GPS Automotivo</h3>
+                <div style="overflow-x: auto;">
+                    <table class="gps-table">
+                        <thead>
+                            <tr>
+                                <th>Funcionalidade</th>
+                                <th>GPS Standard</th>
+                                <th class="highlight-col">GPS Premium</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>📍 Localização em Tempo Real</td>
+                                <td><span class="check"><i class="fas fa-check-circle"></i></span></td>
+                                <td class="highlight-col"><span class="check"><i class="fas fa-check-circle"></i></span></td>
+                            </tr>
+                            <tr>
+                                <td>🎤 Escuta Ambiente (Áudio)</td>
+                                <td><span class="check"><i class="fas fa-check-circle"></i></span></td>
+                                <td class="highlight-col"><span class="check"><i class="fas fa-check-circle"></i></span></td>
+                            </tr>
+                            <tr>
+                                <td>🔒 Bloqueio Remoto do Motor</td>
+                                <td><span class="check"><i class="fas fa-check-circle"></i></span></td>
+                                <td class="highlight-col"><span class="check"><i class="fas fa-check-circle"></i></span></td>
+                            </tr>
+                            <tr>
+                                <td>🚨 Botão de Pânico</td>
+                                <td><span class="cross"><i class="fas fa-times-circle"></i></span></td>
+                                <td class="highlight-col"><span class="check"><i class="fas fa-check-circle"></i></span></td>
+                            </tr>
+                            <tr>
+                                <td>📱 App Android / iOS</td>
+                                <td><span class="check"><i class="fas fa-check-circle"></i></span></td>
+                                <td class="highlight-col"><span class="check"><i class="fas fa-check-circle"></i></span></td>
+                            </tr>
+                            <tr>
+                                <td>📊 Histórico de Rotas</td>
+                                <td><span class="check"><i class="fas fa-check-circle"></i></span></td>
+                                <td class="highlight-col"><span class="check"><i class="fas fa-check-circle"></i></span></td>
+                            </tr>
+                            <tr>
+                                <td>🔔 Alertas SMS</td>
+                                <td><span class="check"><i class="fas fa-check-circle"></i></span></td>
+                                <td class="highlight-col"><span class="check"><i class="fas fa-check-circle"></i></span></td>
+                            </tr>
+                            <tr>
+                                <td>💬 Suporte Técnico</td>
+                                <td>Padrão</td>
+                                <td class="highlight-col" style="color: var(--yellow-400); font-weight: 600;">Prioritário 24/7</td>
+                            </tr>
+                            <tr style="border-top: 2px solid rgba(255,255,255,0.2);">
+                                <td style="font-weight: 700; color: white; font-size: 1.1rem;">Preço</td>
+                                <td><span class="price-cell">75.000 AOA</span></td>
+                                <td class="highlight-col"><span class="price-cell premium">80.000 AOA</span></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>
+                                    <button class="btn-service" onclick="openServiceRequestModal('gps_standard')" style="width: 100%;">
+                                        <i class="fas fa-arrow-right"></i> Solicitar
+                                    </button>
+                                </td>
+                                <td class="highlight-col">
+                                    <button class="btn-service gold" onclick="openServiceRequestModal('gps_premium')" style="width: 100%;">
+                                        <i class="fas fa-star"></i> Solicitar Premium
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CALCULATOR ===== -->
+    <section id="calculator">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Ferramenta</div>
+                <h2 class="section-title">Calculadora de <span>Deslocação</span></h2>
+                <p class="section-subtitle">Calcule o custo de deslocação da nossa equipa até si</p>
+            </div>
+            <div class="calc-container">
+                <div class="calc-box">
+                    <h3><i class="fas fa-calculator" style="color: var(--blue-400); margin-right: 0.5rem;"></i> Calcular Custo</h3>
+                    <div class="form-group"><label>O seu Bairro / Localização</label><input type="text" id="calcLocation" placeholder="Ex: Talatona, Rua 10"></div>
+                    <div class="form-group"><label>Município</label><select id="calcMunicipio"><option value="">Selecione o município</option><option value="belas">Belas</option><option value="cacuaco">Cacuaco</option><option value="cazenga">Cazenga</option><option value="icolo-e-bengo">Icolo e Bengo</option><option value="kilamba-kiaxi">Kilamba Kiaxi</option><option value="luanda">Luanda</option><option value="quiçama">Quiçama</option><option value="talatona">Talatona</option><option value="viana">Viana</option></select></div>
+                    <div class="form-group"><label>Serviço Desejado</label><select id="calcService"><option value="">Selecione o serviço</option><option value="software">Instalação de Softwares</option><option value="manutencao">Manutenção de Computadores</option><option value="ssd">Troca de HD para SSD</option><option value="sistema">Instalação de Sistemas</option><option value="gps_standard">GPS Standard (75.000 AOA)</option><option value="gps_premium">GPS Premium (80.000 AOA)</option></select></div>
+                    <button class="btn-calc" onclick="calculateDisplacement()"><i class="fas fa-route"></i> Calcular Deslocação</button>
+                </div>
+                <div class="calc-result" id="calcResult">
+                    <h3><i class="fas fa-receipt" style="color: var(--blue-400); margin-right: 0.5rem;"></i> Resultado</h3>
+                    <div class="result-row"><span class="label">Distância estimada</span><span class="value" id="rDistance">-</span></div>
+                    <div class="result-row"><span class="label">Tempo estimado</span><span class="value" id="rDuration">-</span></div>
+                    <div class="result-row"><span class="label">Preço do serviço</span><span class="value" id="rServicePrice">-</span></div>
+                    <div class="result-row"><span class="label">Custo por km (500 AOA/km)</span><span class="value" id="rCostPerKm">-</span></div>
+                    <div class="result-total"><div class="total-label">Custo Total de Deslocação</div><div class="total-value" id="rTotal">-</div></div>
+                    <button class="btn-calc" style="margin-top: 1rem;" onclick="openServiceRequestModal()"><i class="fas fa-headset"></i> Solicitar Serviço</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Fale Connosco</div>
+                <h2 class="section-title">Entre em <span>Contato</span></h2>
+                <p class="section-subtitle">Estamos prontos para o atender</p>
+            </div>
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-info-card"><div class="contact-icon-circle"><i class="fas fa-map-marker-alt"></i></div><div class="contact-info-text"><h4>Localização</h4><p>Talatona, Rua do Patrícia Rossana<br>Luanda, Angola</p></div></div>
+                    <div class="contact-info-card"><div class="contact-icon-circle"><i class="fas fa-phone"></i></div><div class="contact-info-text"><h4>Telefone</h4><p>+244 947 092 305</p></div></div>
+                    <div class="contact-info-card"><div class="contact-icon-circle green"><i class="fab fa-whatsapp"></i></div><div class="contact-info-text"><h4>WhatsApp</h4><a href="https://wa.me/244947092305" target="_blank" style="color: #25D366; text-decoration: none;">Iniciar conversa</a></div></div>
+                    <div class="contact-info-card"><div class="contact-icon-circle"><i class="fas fa-envelope"></i></div><div class="contact-info-text"><h4>E-mail</h4><p>dumildecosta@dctech.ao</p></div></div>
+                </div>
+                <div class="contact-form-card">
+                    <h3><i class="fas fa-paper-plane" style="color: var(--blue-400); margin-right: 0.5rem;"></i> Enviar Mensagem</h3>
+                    <form onsubmit="handleContactSubmit(event)" id="contactForm">
+                        <div class="form-group"><label>Nome completo</label><input type="text" id="contactName" required placeholder="O seu nome completo"><div class="form-error" id="contactNameError"></div></div>
+                        <div class="form-group"><label>Telefone</label><input type="tel" id="contactPhone" required placeholder="+244 9XX XXX XXX"><div class="form-error" id="contactPhoneError"></div></div>
+                        <div class="form-group"><label>E-mail</label><input type="email" id="contactEmail" required placeholder="seu@email.com"><div class="form-error" id="contactEmailError"></div></div>
+                        <div class="form-group"><label>Serviço pretendido</label><select id="contactService"><option value="">Selecione um serviço</option><option>Instalação de Softwares</option><option>Manutenção de Computadores</option><option>Troca de HD para SSD</option><option>Instalação de Sistemas</option><option>GPS Standard (75.000 AOA)</option><option>GPS Premium (80.000 AOA)</option><option>Outro</option></select></div>
+                        <div class="form-group"><label>Mensagem</label><textarea id="contactMessage" required placeholder="Descreva o que precisa..."></textarea><div class="form-error" id="contactMessageError"></div></div>
+                        <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" style="background: rgba(0,0,0,0.3);">
+        <div class="container">
+            <div class="section-header"><div class="section-label">Quem somos</div><h2 class="section-title">Sobre a <span>DC Tech</span></h2></div>
+            <div class="about-content">
+                <div class="about-image-placeholder"><i class="fas fa-user-tie"></i></div>
+                <div class="about-text">
+                    <h3>Dumilde Costa</h3>
+                    <p><strong>Fundador & Técnico Principal</strong></p>
+                    <p>Com mais de 5 anos de experiência no mercado angolano, a DC Tech nasceu da paixão pela tecnologia e do desejo de oferecer serviços técnicos de qualidade superior.</p>
+                    <p><strong>Missão:</strong> Fornecer soluções técnicas inteligentes e acessíveis, garantindo a satisfação total dos nossos clientes através de um serviço profissional, rápido e confiável.</p>
+                    <p><strong>Visão:</strong> Ser a referência número um em serviços técnicos de informática e GPS automotivo em Angola até 2028.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICE REQUEST MODAL ===== -->
+    <div class="modal-overlay" id="serviceRequestModal">
+        <div class="modal">
+            <button class="btn-close" onclick="closeModal('serviceRequestModal')">&times;</button>
+            <h3><i class="fas fa-clipboard-list" style="color: var(--blue-400); margin-right: 0.3rem;"></i> Solicitar Serviço</h3>
+            <p class="subtitle">Preencha os dados para solicitar um serviço técnico</p>
+            <form onsubmit="handleServiceRequest(event)" id="serviceRequestForm">
+                <div class="form-group"><label>Nome completo</label><input type="text" id="reqName" required placeholder="O seu nome completo"><div class="form-error" id="reqNameError"></div></div>
+                <div class="form-group"><label>Telefone / WhatsApp</label><input type="tel" id="reqPhone" required placeholder="+244 9XX XXX XXX"><div class="form-error" id="reqPhoneError"></div></div>
+                <div class="form-group"><label>E-mail</label><input type="email" id="reqEmail" placeholder="seu@email.com (opcional)"></div>
+                <div class="form-group">
+                    <label>Serviço pretendido</label>
+                    <select id="reqService" required>
+                        <option value="">Selecione um serviço</option>
+                        <option value="software">Instalação de Softwares</option>
+                        <option value="manutencao">Manutenção de Computadores</option>
+                        <option value="ssd">Troca de HD para SSD</option>
+                        <option value="sistema">Instalação de Sistemas</option>
+                        <option value="gps_standard">GPS Standard (75.000 AOA)</option>
+                        <option value="gps_premium">GPS Premium (80.000 AOA)</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                    <div class="form-error" id="reqServiceError"></div>
+                </div>
+                <div class="form-group"><label>🏠 A sua localização (para deslocação da equipa)</label><input type="text" id="reqLocation" required placeholder="Ex: Talatona, Rua 10, Casa 5, Luanda"><div class="form-error" id="reqLocationError"></div><small style="color: var(--text-muted); font-size: 0.75rem; display: block; margin-top: 0.3rem;"><i class="fas fa-info-circle"></i> A nossa equipa desloca-se até si. Indique o bairro, rua e referência.</small></div>
+                <div class="form-group"><label>Município</label><select id="reqMunicipio" required><option value="">Selecione o município</option><option value="belas">Belas</option><option value="cacuaco">Cacuaco</option><option value="cazenga">Cazenga</option><option value="icolo-e-bengo">Icolo e Bengo</option><option value="kilamba-kiaxi">Kilamba Kiaxi</option><option value="luanda">Luanda</option><option value="quiçama">Quiçama</option><option value="talatona">Talatona</option><option value="viana">Viana</option></select><div class="form-error" id="reqMunicipioError"></div></div>
+                <div class="form-group"><label>Detalhes adicionais (opcional)</label><textarea id="reqDetails" placeholder="Descreva o problema ou detalhes do serviço..." rows="3"></textarea></div>
+                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Enviar Solicitação</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem; color: var(--text-muted); font-size: 0.8rem;"><i class="fas fa-clock"></i> Respondemos em até 30 minutos no WhatsApp</p>
+        </div>
+    </div>
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="btn-close" onclick="closeModal('loginModal')">&times;</button>
+            <h3><i class="fas fa-user-lock" style="color: var(--blue-400); margin-right: 0.3rem;"></i> Área do Cliente</h3>
+            <p class="subtitle">Aceda à sua conta DC Tech</p>
+            <form onsubmit="handleLogin(event)" id="loginForm">
+                <div class="form-group"><label>E-mail</label><input type="email" id="loginEmail" required placeholder="seu@email.com"><div class="form-error" id="loginEmailError"></div></div>
+                <div class="form-group"><label>Senha</label><input type="password" id="loginPassword" required placeholder="••••••••"><div class="form-error" id="loginPasswordError"></div></div>
+                <div class="form-error" id="loginGeneralError" style="margin-bottom: 1rem;"></div>
+                <button type="submit" class="btn-submit"><i class="fas fa-sign-in-alt"></i> Entrar</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">Não tem conta? <a href="#" onclick="closeModal('loginModal'); openModal('registerModal');" style="color: var(--blue-400);">Cadastre-se</a></p>
+        </div>
+    </div>
+
+    <!-- ===== REGISTER MODAL ===== -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal">
+            <button class="btn-close" onclick="closeModal('registerModal')">&times;</button>
+            <h3><i class="fas fa-user-plus" style="color: var(--blue-400); margin-right: 0.3rem;"></i> Criar Conta</h3>
+            <p class="subtitle">Junte-se à DC Tech</p>
+            <form onsubmit="handleRegister(event)" id="registerForm">
+                <div class="form-group"><label>Nome completo</label><input type="text" id="registerName" required placeholder="O seu nome completo"><div class="form-error" id="registerNameError"></div></div>
+                <div class="form-group"><label>Telefone</label><input type="tel" id="registerPhone" required placeholder="+244 9XX XXX XXX"><div class="form-error" id="registerPhoneError"></div></div>
+                <div class="form-group"><label>E-mail</label><input type="email" id="registerEmail" required placeholder="seu@email.com"><div class="form-error" id="registerEmailError"></div></div>
+                <div class="form-group"><label>Senha</label><input type="password" id="registerPassword" required placeholder="Mínimo 6 caracteres"><div class="form-error" id="registerPasswordError"></div></div>
+                <div class="form-group"><label>Confirmar senha</label><input type="password" id="registerConfirmPassword" required placeholder="Repita a senha"><div class="form-error" id="registerConfirmPasswordError"></div></div>
+                <div class="form-error" id="registerGeneralError" style="margin-bottom: 1rem;"></div>
+                <button type="submit" class="btn-submit"><i class="fas fa-check-circle"></i> Cadastrar</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">Já tem conta? <a href="#" onclick="closeModal('registerModal'); openModal('loginModal');" style="color: var(--blue-400);">Faça login</a></p>
+        </div>
+    </div>
+
+    <!-- ===== WHATSAPP FLOAT ===== -->
+    <a href="https://wa.me/244947092305" class="whatsapp-float" target="_blank" title="Fale connosco no WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col"><h4><span class="dc" style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">DC</span> Tech</h4><p style="color: var(--text-muted); font-size: 0.9rem;">Soluções Técnicas Inteligentes</p></div>
+                <div class="footer-col"><h4>Links</h4><ul><li><a onclick="scrollToSection('services')">Serviços</a></li><li><a onclick="scrollToSection('calculator')">Calculadora</a></li><li><a onclick="scrollToSection('contact')">Contato</a></li><li><a onclick="scrollToSection('about')">Sobre</a></li></ul></div>
+                <div class="footer-col"><h4>Contactos</h4><ul><li style="color: var(--text-muted);"><i class="fas fa-phone" style="color: #22C55E; margin-right: 0.5rem;"></i> +244 947 092 305</li><li style="color: var(--text-muted);"><i class="fas fa-envelope" style="color: var(--blue-400); margin-right: 0.5rem;"></i> dumildecosta@dctech.ao</li><li style="color: var(--text-muted);"><i class="fas fa-map-marker-alt" style="color: var(--blue-400); margin-right: 0.5rem;"></i> Talatona, Luanda</li></ul></div>
+                <div class="footer-col"><h4>Redes Sociais</h4><div style="display: flex; gap: 0.8rem; font-size: 1.4rem;"><a href="#" style="color: var(--text-muted);"><i class="fab fa-facebook"></i></a><a href="#" style="color: var(--text-muted);"><i class="fab fa-instagram"></i></a><a href="https://wa.me/244947092305" target="_blank" style="color: #25D366;"><i class="fab fa-whatsapp"></i></a></div></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2024 DC Tech. Todos os direitos reservados. Desenvolvido por DC Tech.</p></div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== DATA =====
+        const servicesData = [
+            { icon: 'fa-solid fa-window-maximize', title: 'Instalação de Softwares', description: 'Pacote Office, antivírus, drivers e aplicativos essenciais', features: ['Microsoft Office', 'Antivírus (Kaspersky, Avast)', 'Drivers atualizados', 'Softwares de produtividade'],
+                price: '15.000 AOA', key: 'software' },
+            { icon: 'fa-solid fa-laptop-medical', title: 'Manutenção de Computadores', description: 'Diagnóstico completo, limpeza e otimização do sistema', features: ['Diagnóstico gratuito', 'Limpeza interna completa', 'Otimização do Windows', 'Relatório detalhado'],
+                price: '20.000 AOA', key: 'manutencao' },
+            { icon: 'fa-solid fa-hard-drive', title: 'Troca de HD para SSD', description: 'Migração completa com backup de todos os seus dados', features: ['Backup dos dados', 'Clonagem do sistema', 'Instalação do SSD', 'Teste de performance'],
+                price: '25.000 AOA', key: 'ssd' },
+            { icon: 'fa-brands fa-linux', title: 'Instalação de Sistemas', description: 'Windows 10/11, Linux Mint, Kali Linux e outros', features: ['Windows 10/11 Pro', 'Linux Mint', 'Kali Linux', 'Ubuntu, Debian e outros'],
+                price: '18.000 AOA', key: 'sistema' },
+            { icon: 'fa-solid fa-satellite-dish', title: 'GPS Standard', description: '📍 Localização | 🎤 Escuta | 🔒 Bloqueio', features: ['📍 Localização em tempo real', '🎤 Escuta ambiente (áudio)', '🔒 Bloqueio remoto do motor', '📱 App Android/iOS'],
+                price: '75.000 AOA', key: 'gps_standard', badge: 'Mais Vendido' },
+            { icon: 'fa-solid fa-satellite', title: 'GPS Premium', description: '📍 Localização | 🎤 Escuta | 🔒 Bloqueio | 🚨 Pânico', features: ['📍 Localização em tempo real', '🎤 Escuta ambiente (áudio)', '🔒 Bloqueio remoto do motor', '🚨 Botão de pânico',
+                    '📱 App Android/iOS', '💬 Suporte prioritário 24/7'
+                ], price: '80.000 AOA', key: 'gps_premium', featured: true, badge: 'Premium' },
+            { icon: 'fa-solid fa-headset', title: 'Suporte Técnico Remoto', description: 'Assistência online via TeamViewer ou AnyDesk', features: ['Conexão segura', 'Resolução rápida', 'Sem deslocação', 'Disponível 24/7'],
+                price: '10.000 AOA', key: 'remoto' }
+        ];
+        const servicePrices = { software: 15000, manutencao: 20000, ssd: 25000, sistema: 18000, gps_standard: 75000, gps_premium: 80000, remoto: 10000, gps: 75000 };
+        const distanceMap = {
+            belas: { km: 15, min: 25 },
+            cacuaco: { km: 28, min: 45 },
+            cazenga: { km: 12, min: 20 },
+            'icolo-e-bengo': { km: 40, min: 60 },
+            'kilamba-kiaxi': { km: 8, min: 15 },
+            luanda: { km: 10, min: 18 },
+            quiçama: { km: 55, min: 80 },
+            talatona: { km: 3, min: 8 },
+            viana: { km: 18, min: 30 }
+        };
+
+        // ===== RENDER SERVICES =====
+        function renderServices() {
+            const grid = document.getElementById('servicesGrid');
+            grid.innerHTML = servicesData.map(s => {
+                const featuredClass = s.featured ? ' featured' : '';
+                const badgeHTML = s.badge ? `<div class="service-badge">${s.badge}</div>` : '';
+                const btnClass = s.featured ? ' gold' : '';
+                return `
+                <div class="service-card${featuredClass}">
+                    ${badgeHTML}
+                    <div class="service-icon-wrapper"><i class="${s.icon}"></i></div>
+                    <h3>${s.title}</h3>
+                    <p class="desc">${s.description}</p>
+                    <ul class="service-features">${s.features.map(f => {
+                        let iconClass = 'fa-check-circle';
+                        if (f.includes('🎤')) iconClass = 'fa-microphone';
+                        if (f.includes('🔒')) iconClass = 'fa-lock';
+                        if (f.includes('🚨')) iconClass = 'fa-bell';
+                        if (f.includes('📍')) iconClass = 'fa-map-marker-alt';
+                        return `<li><i class="fas ${iconClass}"></i> ${f}</li>`;
+                    }).join('')}</ul>
+                    <div class="service-price-row">
+                        <span class="service-price">${s.price}</span>
+                        <button class="btn-service${btnClass}" onclick="openServiceRequestModal('${s.key}')"><i class="fas fa-arrow-right"></i> Solicitar</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+        renderServices();
+
+        // ===== CALCULATOR =====
+        function calculateDisplacement() {
+            const location = document.getElementById('calcLocation').value.trim();
+            const municipio = document.getElementById('calcMunicipio').value;
+            const serviceKey = document.getElementById('calcService').value;
+            const resultDiv = document.getElementById('calcResult');
+            if (!location) { alert('Por favor, insira a sua localização.'); return; }
+            if (!municipio) { alert('Por favor, selecione o município.'); return; }
+            if (!serviceKey) { alert('Por favor, selecione o serviço desejado.'); return; }
+            const distData = distanceMap[municipio] || { km: 12, min: 20 };
+            const costPerKm = 500;
+            const travelCost = Math.ceil(distData.km * costPerKm);
+            const servicePrice = servicePrices[serviceKey] || 0;
+            document.getElementById('rDistance').textContent = distData.km + ' km';
+            document.getElementById('rDuration').textContent = distData.min + ' min';
+            document.getElementById('rServicePrice').textContent = servicePrice.toLocaleString() + ' AOA';
+            document.getElementById('rCostPerKm').textContent = travelCost.toLocaleString() + ' AOA';
+            document.getElementById('rTotal').textContent = travelCost.toLocaleString() + ' AOA';
+            resultDiv.classList.add('show');
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // ===== SERVICE REQUEST =====
+        function openServiceRequestModal(serviceKey = '') {
+            if (serviceKey) {
+                const serviceSelect = document.getElementById('reqService');
+                if (serviceSelect) serviceSelect.value = serviceKey;
+            }
+            openModal('serviceRequestModal');
+        }
+
+        function handleServiceRequest(event) {
+            event.preventDefault();
+            const name = document.getElementById('reqName').value.trim();
+            const phone = document.getElementById('reqPhone').value.trim();
+            const email = document.getElementById('reqEmail').value.trim();
+            const service = document.getElementById('reqService').value;
+            const location = document.getElementById('reqLocation').value.trim();
+            const municipio = document.getElementById('reqMunicipio').value;
+            const details = document.getElementById('reqDetails').value.trim();
+            hideAllErrors();
+            let valid = true;
+            if (!name || name.length < 3) { showError('reqNameError', 'Nome completo é obrigatório (mín. 3 caracteres).');
+                valid = false; }
+            if (!phone || phone.length < 9) { showError('reqPhoneError', 'Telefone/WhatsApp válido é obrigatório.');
+                valid = false; }
+            if (!service) { showError('reqServiceError', 'Selecione o serviço pretendido.');
+                valid = false; }
+            if (!location || location.length < 5) { showError('reqLocationError',
+                    'A localização é obrigatória para a deslocação da equipa.');
+                valid = false; }
+            if (!municipio) { showError('reqMunicipioError', 'Selecione o município.');
+                valid = false; }
+            if (!valid) return;
+            const distData = distanceMap[municipio] || { km: 12, min: 20 };
+            const costPerKm = 500;
+            const travelCost = Math.ceil(distData.km * costPerKm);
+            const servicePrice = servicePrices[service] || 0;
+            const serviceName = document.getElementById('reqService').selectedOptions[0].text;
+            const requestData = {
+                id: Date.now(),
+                name,
+                phone,
+                email,
+                service: serviceName,
+                location,
+                municipio,
+                distanceKm: distData.km,
+                durationMin: distData.min,
+                travelCost,
+                servicePrice,
+                total: servicePrice + travelCost,
+                details,
+                createdAt: new Date().toISOString()
+            };
+            const requests = JSON.parse(localStorage.getItem('dctech_requests') || '[]');
+            requests.push(requestData);
+            localStorage.setItem('dctech_requests', JSON.stringify(requests));
+            document.getElementById('serviceRequestForm').reset();
+            closeModal('serviceRequestModal');
+            showNotification(
+                `✅ Pedido enviado! Equipa DC Tech chega em ${distData.min} min. Deslocação: ${travelCost.toLocaleString()} AOA.`
+                );
+            setTimeout(() => {
+                const whatsappMsg = encodeURIComponent(
+                    `Olá DC Tech! Acabei de solicitar um serviço.\n\n` +
+                    `👤 Nome: ${name}\n` +
+                    `📞 Telefone: ${phone}\n` +
+                    `🔧 Serviço: ${serviceName}\n` +
+                    `📍 Localização: ${location}, ${municipio}\n` +
+                    `📏 Distância: ${distData.km} km (~${distData.min} min)\n` +
+                    `💰 Custo deslocação: ${travelCost.toLocaleString()} AOA\n` +
+                    `💵 Preço serviço: ${servicePrice.toLocaleString()} AOA\n` +
+                    (details ? `📝 Detalhes: ${details}` : '')
+                );
+                window.open(`https://wa.me/244947092305?text=${whatsappMsg}`, '_blank');
+            }, 1500);
+        }
+
+        // ===== CONTACT FORM =====
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            const phone = document.getElementById('contactPhone').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+            hideAllErrors();
+            let valid = true;
+            if (!name) { showError('contactNameError', 'Nome é obrigatório.');
+                valid = false; }
+            if (!phone || phone.length < 9) { showError('contactPhoneError', 'Telefone válido é obrigatório.');
+                valid = false; }
+            if (!email || !email.includes('@')) { showError('contactEmailError', 'E-mail válido é obrigatório.');
+                valid = false; }
+            if (!message) { showError('contactMessageError', 'Escreva uma mensagem.');
+                valid = false; }
+            if (!valid) return;
+            showNotification('✅ Mensagem enviada com sucesso! Entraremos em contacto brevemente.');
+            document.getElementById('contactForm').reset();
+        }
+
+        // ===== AUTH =====
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            hideAllErrors();
+            let valid = true;
+            if (!email || !email.includes('@')) { showError('loginEmailError', 'E-mail válido é obrigatório.');
+                valid = false; }
+            if (!password || password.length < 6) { showError('loginPasswordError', 'Senha (mín. 6 caracteres).');
+                valid = false; }
+            if (!valid) return;
+            const users = JSON.parse(localStorage.getItem('dctech_users') || '[]');
+            const user = users.find(u => u.email === email);
+            if (!user) { showError('loginGeneralError', 'Conta não encontrada. Cadastre-se.'); return; }
+            if (user.password !== password) { showError('loginGeneralError', 'Senha incorreta.'); return; }
+            localStorage.setItem('dctech_token', 'token_' + Date.now());
+            localStorage.setItem('dctech_user', JSON.stringify({ id: user.id, name: user.name, email: user.email,
+                phone: user.phone }));
+            closeModal('loginModal');
+            showNotification(`👋 Bem-vindo de volta, ${user.name}!`);
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value.trim();
+            const phone = document.getElementById('registerPhone').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirm = document.getElementById('registerConfirmPassword').value;
+            hideAllErrors();
+            let valid = true;
+            if (!name || name.length < 3) { showError('registerNameError', 'Nome (mín. 3 caracteres).');
+                valid = false; }
+            if (!phone || phone.length < 9) { showError('registerPhoneError', 'Telefone válido é obrigatório.');
+                valid = false; }
+            if (!email || !email.includes('@')) { showError('registerEmailError', 'E-mail válido é obrigatório.');
+                valid = false; }
+            if (!password || password.length < 6) { showError('registerPasswordError', 'Senha (mín. 6 caracteres).');
+                valid = false; }
+            if (password !== confirm) { showError('registerConfirmPasswordError', 'As senhas não conferem.');
+                valid = false; }
+            if (!valid) return;
+            const users = JSON.parse(localStorage.getItem('dctech_users') || '[]');
+            if (users.find(u => u.email === email)) { showError('registerGeneralError', 'E-mail já cadastrado.'); return; }
+            const newUser = { id: Date.now(), name, phone, email, password, createdAt: new Date().toISOString() };
+            users.push(newUser);
+            localStorage.setItem('dctech_users', JSON.stringify(users));
+            localStorage.setItem('dctech_token', 'token_' + Date.now());
+            localStorage.setItem('dctech_user', JSON.stringify({ id: newUser.id, name, email, phone }));
+            closeModal('registerModal');
+            showNotification(`🎉 Conta criada com sucesso! Bem-vindo, ${name}!`);
+        }
+
+        // ===== HELPERS =====
+        function showError(id, msg) { const el = document.getElementById(id); if (el) { el.textContent = msg;
+                el.classList.add('show'); } }
+
+        function hideAllErrors() { document.querySelectorAll('.form-error').forEach(e => { e.classList.remove('show');
+                e.textContent = ''; }); }
+
+        function openModal(id) { document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden'; }
+
+        function closeModal(id) { document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = ''; }
+
+        function toggleMenu() { document.getElementById('navLinks').classList.toggle('active');
+            document.getElementById('hamburger').classList.toggle('active'); }
+
+        function scrollToSection(id) { document.getElementById('navLinks').classList.remove('active');
+            document.getElementById('hamburger').classList.remove('active');
+            const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
+
+        function showNotification(msg) {
+            const notif = document.getElementById('notification');
+            document.getElementById('notificationMsg').textContent = msg;
+            notif.classList.add('show');
+            setTimeout(() => notif.classList.remove('show'), 5000);
+        }
+        document.querySelectorAll('.modal-overlay').forEach(overlay => { overlay.addEventListener('click', function(e) { if (
+                    e.target === this) this.classList.remove('active'); }); });
+        window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window
+                .scrollY > 50); });
+        document.querySelectorAll('#navLinks a').forEach(link => { link.addEventListener('click', () => { document
+                    .getElementById('navLinks').classList.remove('active');
+                document.getElementById('hamburger').classList.remove('active'); }); });
+    </script>
+</body>
+</html>
