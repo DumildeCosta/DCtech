@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - DC Tech | Fale Connosco</title>
+    <meta name="description" content="Entre em contato com a DC Tech. Estamos em Talatona, Luanda. Telefone: +244 947 092 305. Solicite o seu orçamento.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="dc">DC</span><span class="tech">Tech</span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="servicos.html">Serviços</a></li>
+                <li><a href="calculadora.html">Calculadora</a></li>
+                <li><a href="contato.html" class="active">Contato</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="tel:+244947092305" class="btn-nav-call"><i class="fas fa-phone"></i> Ligue já</a></li>
+                <li><a href="area-cliente.html" class="btn-nav-client"><i class="fas fa-user"></i> Área Cliente</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== NOTIFICATION ===== -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i> <span id="notificationMsg"></span>
+    </div>
+
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Entre em <span>Contato</span></h1>
+            <p class="breadcrumb"><a href="index.html">Início</a> / Contato</p>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Fale Connosco</div>
+                <h2 class="section-title">Estamos <span>Prontos</span> para o Atender</h2>
+                <p class="section-subtitle">Respondemos em até 30 minutos no WhatsApp</p>
+            </div>
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-info-card">
+                        <div class="contact-icon-circle">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-info-text">
+                            <h4>Localização</h4>
+                            <p>Talatona, Rua do Patrícia Rossana<br>Luanda, Angola</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-icon-circle">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-info-text">
+                            <h4>Telefone</h4>
+                            <p>+244 947 092 305</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-icon-circle green">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-info-text">
+                            <h4>WhatsApp</h4>
+                            <a href="https://wa.me/244947092305" target="_blank" style="color: #25D366; text-decoration: none;">
+                                Iniciar conversa
+                            </a>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-icon-circle">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-info-text">
+                            <h4>E-mail</h4>
+                            <p>dumildecosta@dctech.ao</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-icon-circle">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-info-text">
+                            <h4>Horário</h4>
+                            <p>Seg - Sáb: 08h - 18h<br>Dom: 09h - 14h</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-card">
+                    <h3><i class="fas fa-paper-plane" style="color: var(--blue-400); margin-right: 0.5rem;"></i> Enviar Mensagem</h3>
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                        <div class="form-group">
+                            <label>Nome completo</label>
+                            <input type="text" id="contactName" required placeholder="O seu nome completo">
+                            <div class="form-error" id="contactNameError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone</label>
+                            <input type="tel" id="contactPhone" required placeholder="+244 9XX XXX XXX">
+                            <div class="form-error" id="contactPhoneError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>E-mail</label>
+                            <input type="email" id="contactEmail" required placeholder="seu@email.com">
+                            <div class="form-error" id="contactEmailError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Serviço pretendido</label>
+                            <select id="contactService">
+                                <option value="">Selecione um serviço</option>
+                                <option>Instalação de Softwares</option>
+                                <option>Manutenção de Computadores</option>
+                                <option>Troca de HD para SSD</option>
+                                <option>Instalação de Sistemas</option>
+                                <option>GPS Standard (75.000 AOA)</option>
+                                <option>GPS Premium (80.000 AOA)</option>
+                                <option>Outro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Mensagem</label>
+                            <textarea id="contactMessage" required placeholder="Descreva o que precisa..."></textarea>
+                            <div class="form-error" id="contactMessageError"></div>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MAP ===== -->
+    <section style="background: rgba(0,0,0,0.3);">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Localização</div>
+                <h2 class="section-title">Onde <span>Estamos</span></h2>
+            </div>
+            <div class="map-placeholder" style="background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 20px; height: 400px; display: flex; align-items: center; justify-content: center; color: var(--text-muted);">
+                <div style="text-align: center;">
+                    <i class="fas fa-map-marked-alt" style="font-size: 4rem; color: var(--blue-400); margin-bottom: 1rem;"></i>
+                    <p style="font-size: 1.2rem;">Talatona, Rua do Patrícia Rossana</p>
+                    <p>Luanda, Angola</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHATSAPP FLOAT ===== -->
+    <a href="https://wa.me/244947092305" class="whatsapp-float" target="_blank" title="Fale connosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4><span class="dc" style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">DC</span> Tech</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Soluções Técnicas Inteligentes</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="servicos.html">Serviços</a></li>
+                        <li><a href="calculadora.html">Calculadora</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contactos</h4>
+                    <ul>
+                        <li style="color: var(--text-muted);"><i class="fas fa-phone" style="color: #22C55E; margin-right: 0.5rem;"></i> +244 947 092 305</li>
+                        <li style="color: var(--text-muted);"><i class="fas fa-envelope" style="color: var(--blue-400); margin-right: 0.5rem;"></i> dumildecosta@dctech.ao</li>
+                        <li style="color: var(--text-muted);"><i class="fas fa-map-marker-alt" style="color: var(--blue-400); margin-right: 0.5rem;"></i> Talatona, Luanda</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div style="display: flex; gap: 0.8rem; font-size: 1.4rem;">
+                        <a href="#" style="color: var(--text-muted);"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: var(--text-muted);"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/244947092305" target="_blank" style="color: #25D366;"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DC Tech. Todos os direitos reservados. Desenvolvido por DC Tech.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Cliente - DC Tech | Login</title>
+    <meta name="description" content="Área do cliente DC Tech. Faça login ou cadastre-se para gerir os seus serviços e solicitar assistência técnica.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="dc">DC</span><span class="tech">Tech</span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="servicos.html">Serviços</a></li>
+                <li><a href="calculadora.html">Calculadora</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="tel:+244947092305" class="btn-nav-call"><i class="fas fa-phone"></i> Ligue já</a></li>
+                <li><a href="area-cliente.html" class="btn-nav-client active"><i class="fas fa-user"></i> Área Cliente</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== NOTIFICATION ===== -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i> <span id="notificationMsg"></span>
+    </div>
+
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Área do <span>Cliente</span></h1>
+            <p class="breadcrumb"><a href="index.html">Início</a> / Área do Cliente</p>
+        </div>
+    </section>
+
+    <!-- ===== AUTH SECTION ===== -->
+    <section>
+        <div class="container">
+            <div class="auth-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 900px; margin: 0 auto;">
+                <!-- LOGIN -->
+                <div class="auth-box" style="background: var(--glass-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: 20px; padding: 2.5rem;">
+                    <h3 style="text-align: center; margin-bottom: 0.5rem; color: white;">
+                        <i class="fas fa-sign-in-alt" style="color: var(--blue-400); margin-right: 0.5rem;"></i> Login
+                    </h3>
+                    <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;">Aceda à sua conta</p>
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label>E-mail</label>
+                            <input type="email" id="loginEmail" required placeholder="seu@email.com">
+                            <div class="form-error" id="loginEmailError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Senha</label>
+                            <input type="password" id="loginPassword" required placeholder="••••••••">
+                            <div class="form-error" id="loginPasswordError"></div>
+                        </div>
+                        <div class="form-error" id="loginGeneralError" style="margin-bottom: 1rem;"></div>
+                        <button type="submit" class="btn-submit"><i class="fas fa-sign-in-alt"></i> Entrar</button>
+                    </form>
+                    <p style="text-align: center; margin-top: 1rem; color: var(--text-muted); font-size: 0.85rem;">
+                        Não tem conta? 
+                        <a href="#" onclick="document.getElementById('registerBox').scrollIntoView({behavior:'smooth'});" style="color: var(--blue-400);">Cadastre-se</a>
+                    </p>
+                </div>
+
+                <!-- REGISTER -->
+                <div class="auth-box" id="registerBox" style="background: var(--glass-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: 20px; padding: 2.5rem;">
+                    <h3 style="text-align: center; margin-bottom: 0.5rem; color: white;">
+                        <i class="fas fa-user-plus" style="color: var(--blue-400); margin-right: 0.5rem;"></i> Cadastro
+                    </h3>
+                    <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;">Crie a sua conta DC Tech</p>
+                    <form id="registerForm" onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label>Nome completo</label>
+                            <input type="text" id="registerName" required placeholder="O seu nome completo">
+                            <div class="form-error" id="registerNameError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone</label>
+                            <input type="tel" id="registerPhone" required placeholder="+244 9XX XXX XXX">
+                            <div class="form-error" id="registerPhoneError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>E-mail</label>
+                            <input type="email" id="registerEmail" required placeholder="seu@email.com">
+                            <div class="form-error" id="registerEmailError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Senha</label>
+                            <input type="password" id="registerPassword" required placeholder="Mínimo 6 caracteres">
+                            <div class="form-error" id="registerPasswordError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirmar senha</label>
+                            <input type="password" id="registerConfirmPassword" required placeholder="Repita a senha">
+                            <div class="form-error" id="registerConfirmPasswordError"></div>
+                        </div>
+                        <div class="form-error" id="registerGeneralError" style="margin-bottom: 1rem;"></div>
+                        <button type="submit" class="btn-submit"><i class="fas fa-check-circle"></i> Cadastrar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHATSAPP FLOAT ===== -->
+    <a href="https://wa.me/244947092305" class="whatsapp-float" target="_blank" title="Fale connosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4><span class="dc" style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">DC</span> Tech</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Soluções Técnicas Inteligentes</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="servicos.html">Serviços</a></li>
+                        <li><a href="calculadora.html">Calculadora</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contactos</h4>
+                    <ul>
+                        <li style="color: var(--text-muted);"><i class="fas fa-phone" style="color: #22C55E; margin-right: 0.5rem;"></i> +244 947 092 305</li>
+                        <li style="color: var(--text-muted);"><i class="fas fa-envelope" style="color: var(--blue-400); margin-right: 0.5rem;"></i> dumildecosta@dctech.ao</li>
+                        <li style="color: var(--text-muted);"><i class="fas fa-map-marker-alt" style="color: var(--blue-400); margin-right: 0.5rem;"></i> Talatona, Luanda</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div style="display: flex; gap: 0.8rem; font-size: 1.4rem;">
+                        <a href="#" style="color: var(--text-muted);"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: var(--text-muted);"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/244947092305" target="_blank" style="color: #25D366;"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DC Tech. Todos os direitos reservados. Desenvolvido por DC Tech.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

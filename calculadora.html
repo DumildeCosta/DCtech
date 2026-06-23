@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Deslocação - DC Tech | Orçamento Online</title>
+    <meta name="description" content="Calcule o custo de deslocação da equipa DC Tech até si. Calculadora online para serviços técnicos em Luanda, Angola.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="dc">DC</span><span class="tech">Tech</span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="servicos.html">Serviços</a></li>
+                <li><a href="calculadora.html" class="active">Calculadora</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="tel:+244947092305" class="btn-nav-call"><i class="fas fa-phone"></i> Ligue já</a></li>
+                <li><a href="area-cliente.html" class="btn-nav-client"><i class="fas fa-user"></i> Área Cliente</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== NOTIFICATION ===== -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i> <span id="notificationMsg"></span>
+    </div>
+
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Calculadora de <span>Deslocação</span></h1>
+            <p class="breadcrumb"><a href="index.html">Início</a> / Calculadora</p>
+        </div>
+    </section>
+
+    <!-- ===== CALCULATOR ===== -->
+    <section id="calculator">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Ferramenta Online</div>
+                <h2 class="section-title">Calcule o Custo de <span>Deslocação</span></h2>
+                <p class="section-subtitle">Saiba exatamente quanto custa a deslocação da nossa equipa até si</p>
+            </div>
+            <div class="calc-container">
+                <div class="calc-box">
+                    <h3><i class="fas fa-calculator" style="color: var(--blue-400); margin-right: 0.5rem;"></i> Dados da Deslocação</h3>
+                    <div class="form-group">
+                        <label>O seu Bairro / Localização</label>
+                        <input type="text" id="calcLocation" placeholder="Ex: Talatona, Rua 10">
+                    </div>
+                    <div class="form-group">
+                        <label>Município</label>
+                        <select id="calcMunicipio">
+                            <option value="">Selecione o município</option>
+                            <option value="belas">Belas</option>
+                            <option value="cacuaco">Cacuaco</option>
+                            <option value="cazenga">Cazenga</option>
+                            <option value="icolo-e-bengo">Icolo e Bengo</option>
+                            <option value="kilamba-kiaxi">Kilamba Kiaxi</option>
+                            <option value="luanda">Luanda</option>
+                            <option value="quiçama">Quiçama</option>
+                            <option value="talatona">Talatona</option>
+                            <option value="viana">Viana</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Serviço Desejado</label>
+                        <select id="calcService">
+                            <option value="">Selecione o serviço</option>
+                            <option value="software">Instalação de Softwares</option>
+                            <option value="manutencao">Manutenção de Computadores</option>
+                            <option value="ssd">Troca de HD para SSD</option>
+                            <option value="sistema">Instalação de Sistemas</option>
+                            <option value="gps_standard">GPS Standard (75.000 AOA)</option>
+                            <option value="gps_premium">GPS Premium (80.000 AOA)</option>
+                        </select>
+                    </div>
+                    <button class="btn-calc" onclick="calculateDisplacement()">
+                        <i class="fas fa-route"></i> Calcular Deslocação
+                    </button>
+                </div>
+                <div class="calc-result" id="calcResult">
+                    <h3><i class="fas fa-receipt" style="color: var(--blue-400); margin-right: 0.5rem;"></i> Resultado</h3>
+                    <div class="result-row">
+                        <span class="label">Distância estimada</span>
+                        <span class="value" id="rDistance">-</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">Tempo estimado</span>
+                        <span class="value" id="rDuration">-</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">Preço do serviço</span>
+                        <span class="value" id="rServicePrice">-</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">Custo por km (500 AOA/km)</span>
+                        <span class="value" id="rCostPerKm">-</span>
+                    </div>
+                    <div class="result-total">
+                        <div class="total-label">Custo Total de Deslocação</div>
+                        <div class="total-value" id="rTotal">-</div>
+                    </div>
+                    <a href="servicos.html" class="btn-calc" style="display: block; text-align: center; text-decoration: none; margin-top: 1rem;">
+                        <i class="fas fa-headset"></i> Solicitar Serviço
+                    </a>
+                </div>
+            </div>
+            <div class="calc-info" style="margin-top: 3rem;">
+                <div class="section-header">
+                    <div class="section-label">Informação</div>
+                    <h2 class="section-title">Como <span>Funciona</span></h2>
+                </div>
+                <div class="why-grid">
+                    <div class="why-card">
+                        <div class="why-icon"><i class="fas fa-map-pin"></i></div>
+                        <h3>1. Localização</h3>
+                        <p>Insira o seu bairro e município para calcularmos a distância exata.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon"><i class="fas fa-cogs"></i></div>
+                        <h3>2. Serviço</h3>
+                        <p>Escolha o serviço desejado para obter o orçamento completo.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon"><i class="fas fa-calculator"></i></div>
+                        <h3>3. Cálculo</h3>
+                        <p>O sistema calcula automaticamente o custo da deslocação (500 AOA/km).</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-icon"><i class="fas fa-check-circle"></i></div>
+                        <h3>4. Confirmação</h3>
+                        <p>Solicite o serviço e a nossa equipa chega até si no tempo estimado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHATSAPP FLOAT ===== -->
+    <a href="https://wa.me/244947092305" class="whatsapp-float" target="_blank" title="Fale connosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4><span class="dc" style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">DC</span> Tech</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Soluções Técnicas Inteligentes</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="servicos.html">Serviços</a></li>
+                        <li><a href="calculadora.html">Calculadora</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contactos</h4>
+                    <ul>
+                        <li style="color: var(--text-muted);"><i class="fas fa-phone" style="color: #22C55E; margin-right: 0.5rem;"></i> +244 947 092 305</li>
+                        <li style="color: var(--text-muted);"><i class="fas fa-envelope" style="color: var(--blue-400); margin-right: 0.5rem;"></i> dumildecosta@dctech.ao</li>
+                        <li style="color: var(--text-muted);"><i class="fas fa-map-marker-alt" style="color: var(--blue-400); margin-right: 0.5rem;"></i> Talatona, Luanda</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div style="display: flex; gap: 0.8rem; font-size: 1.4rem;">
+                        <a href="#" style="color: var(--text-muted);"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: var(--text-muted);"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/244947092305" target="_blank" style="color: #25D366;"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DC Tech. Todos os direitos reservados. Desenvolvido por DC Tech.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
